@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="XAUUSD Signals & Education - Professional Gold Trading Analysis">
+  <meta name="theme-color" content="#0a0f1a">
+  <title>GoldPulse | XAUUSD Signals & Education</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.24.0/tabler-icons.min.css">
+  
+  <!-- Tailwind via CDN for rapid styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            gold: { 50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a', 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#b45309', 800: '#92400e', 900: '#78350f', 950: '#451a03' },
+            dark: { 50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 300: '#cbd5e1', 400: '#94a3b8', 500: '#64748b', 600: '#475569', 700: '#334155', 800: '#1e293b', 900: '#0f172a', 950: '#020617' }
+          },
+          fontFamily: {
+            sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0f1a; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    
+    /* Smooth theme transition */
+    * { transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+    
+    /* Instagram embed responsive */
+    .instagram-media { max-width: 100% !important; }
+    
+    /* Signal card hover */
+    .signal-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -12px rgba(245, 158, 11, 0.15); }
+    
+    /* Fade-in animation */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-up { animation: fadeUp 0.6s ease-out forwards; opacity: 0; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    
+    /* Print styles */
+    @media print { .no-print { display: none !important; } }
+  </style>
+</head>
+
+<body class="dark bg-dark-950 text-dark-50 font-sans antialiased">
+  <!-- Theme Toggle (persists in localStorage) -->
+  <button id="themeToggle" class="fixed top-4 right-4 z-50 p-2 rounded-xl bg-dark-800/80 backdrop-blur-sm border border-dark-700 hover:border-gold-500/50 hover:bg-dark-700 text-dark-300 transition-all" aria-label="Toggle theme">
+    <i id="themeIcon" class="ti ti-sun text-xl"></i>
+  </button>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-40 bg-dark-950/95 backdrop-blur-md border-b border-dark-800" role="navigation" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 text-gold-400 hover:text-gold-300 transition-colors no-print" aria-label="GoldPulse Home">
+          <i class="ti ti-chart-line ti-filled text-2xl"></i>
+          <span class="font-bold text-xl tracking-tight">GoldPulse</span>
+          <span class="hidden sm:inline-block px-2 py-0.5 text-xs font-mono bg-gold-500/20 text-gold-400 rounded">XAUUSD</span>
+        </a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#signals" class="text-dark-400 hover:text-gold-400 transition-colors text-sm font-medium">Signals</a>
+          <a href="#education" class="text-dark-400 hover:text-gold-400 transition-colors text-sm font-medium">Education</a>
+          <a href="#reels" class="text-dark-400 hover:text-gold-400 transition-colors text-sm font-medium">Reels</a>
+          <a href="#contact" class="text-dark-400 hover:text-gold-400 transition-colors text-sm font-medium">Contact</a>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg bg-dark-800 text-dark-300 hover:bg-dark-700" aria-label="Open menu" aria-expanded="false">
+          <i class="ti ti-menu-2 ti-filled text-xl"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu Panel -->
+    <div id="mobileMenu" class="md:hidden hidden overflow-hidden bg-dark-950 border-t border-dark-800" role="dialog" aria-label="Mobile menu">
+      <div class="py-4 px-4 space-y-2">
+        <a href="#signals" class="block px-3 py-2 rounded-lg text-dark-300 hover:bg-dark-800 hover:text-gold-400 transition-colors">Signals</a>
+        <a href="#education" class="block px-3 py-2 rounded-lg text-dark-300 hover:bg-dark-800 hover:text-gold-400 transition-colors">Education</a>
+        <a href="#reels" class="block px-3 py-2 rounded-lg text-dark-300 hover:bg-dark-800 hover:text-gold-400 transition-colors">Reels</a>
+        <a href="#contact" class="block px-3 py-2 rounded-lg text-dark-300 hover:bg-dark-800 hover:text-gold-400 transition-colors">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden" role="banner">
+    <div class="max-w-7xl mx-auto">
+      <!-- Background glow -->
+      <div class="absolute inset-0 -z-10">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+      </div>
+      
+      <div class="text-center animate-fade-up">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/20 text-gold-400 text-sm font-medium mb-6">
+          <i class="ti ti-circle-filled text-[6px] animate-pulse"></i>
+          Live Signals • Daily Analysis • Free Education
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
+          Master <span class="text-gold-400">XAUUSD</span> Trading
+        </h1>
+        <p class="text-lg sm:text-xl text-dark-400 max-w-2xl mx-auto mb-8 leading-relaxed">
+          Professional gold signals, real-time market structure breakdowns, and institutional-grade education — all free, all transparent.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="https://t.me/yourchannel" target="_blank" rel="noopener noreferrer" class="no-print group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gold-500 text-dark-950 font-semibold hover:bg-gold-400 hover:shadow-[0_0_30px_rgba(245,158,11,0.4)] transition-all">
+            <i class="ti ti-brand-telegram ti-filled text-xl"></i>
+            Join Telegram Channel
+          </a>
+          <a href="#signals" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-dark-700 text-dark-300 font-semibold hover:border-gold-500 hover:text-gold-400 hover:bg-dark-800/50 transition-all">
+            View Latest Signals
+            <i class="ti ti-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Stats Bar -->
+      <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 animate-fade-up delay-1">
+        <div class="p-4 rounded-xl bg-dark-900/50 border border-dark-800 backdrop-blur-sm">
+          <div class="text-2xl sm:text-3xl font-bold text-gold-400 font-mono" data-count="1247">0</div>
+          <div class="text-sm text-dark-500 mt-1">Signals Posted</div>
+        </div>
+        <div class="p-4 rounded-xl bg-dark-900/50 border border-dark-800 backdrop-blur-sm">
+          <div class="text-2xl sm:text-3xl font-bold text-gold-400 font-mono" data-count="78">0</div>
+          <div class="text-sm text-dark-500 mt-1">Win Rate %</div>
+        </div>
+        <div class="p-4 rounded-xl bg-dark-900/50 border border-dark-800 backdrop-blur-sm">
+          <div class="text-2xl sm:text-3xl font-bold text-gold-400 font-mono" data-count="12.4">0</div>
+          <div class="text-sm text-dark-500 mt-1">Avg R:R</div>
+        </div>
+        <div class="p-4 rounded-xl bg-dark-900/50 border border-dark-800 backdrop-blur-sm">
+          <div class="text-2xl sm:text-3xl font-bold text-gold-400 font-mono" data-count="8.2">0</div>
+          <div class="text-sm text-dark-500 mt-1">K+ Members</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SIGNALS SECTION -->
+    <section id="signals" class="py-20 px-4 sm:px-6 lg:px-8" aria-labelledby="signals-heading">
+      <div class="max-w-7xl mx-auto">
+        <header class="mb-12 animate-fade-up">
+          <h2 id="signals-heading" class="text-3xl sm:text-4xl font-bold mb-3">Recent <span class="text-gold-400">Signals</span></h2>
+          <p class="text-dark-400 max-w-2xl">Every entry, SL, TP, and rationale — posted in real-time. Filter by type or scroll the feed.</p>
+        </header>
+        
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap gap-2 mb-8 animate-fade-up delay-1" role="tablist" aria-label="Signal filters">
+          <button class="filter-btn px-4 py-2 rounded-xl bg-gold-500 text-dark-950 font-medium text-sm" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn px-4 py-2 rounded-xl bg-dark-800 text-dark-300 font-medium text-sm hover:bg-dark-700" data-filter="scalp" role="tab" aria-selected="false">Scalp</button>
+          <button class="filter-btn px-4 py-2 rounded-xl bg-dark-800 text-dark-300 font-medium text-sm hover:bg-dark-700" data-filter="swing" role="tab" aria-selected="false">Swing</button>
+          <button class="filter-btn px-4 py-2 rounded-xl bg-dark-800 text-dark-300 font-medium text-sm hover:bg-dark-700" data-filter="breakout" role="tab" aria-selected="false">Breakout</button>
+          <button class="filter-btn px-4 py-2 rounded-xl bg-dark-800 text-dark-300 font-medium text-sm hover:bg-dark-700" data-filter="reversal" role="tab" aria-selected="false">Reversal</button>
+        </div>
+        
+        <!-- Signals Grid -->
+        <div id="signalsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
+          <!-- Signals injected by JS -->
+        </div>
+        
+        <!-- Load More -->
+        <div class="text-center mt-12 animate-fade-up delay-2">
+          <button id="loadMoreSignals" class="px-8 py-3 rounded-xl border border-dark-700 text-dark-300 font-medium hover:border-gold-500 hover:text-gold-400 hover:bg-dark-800/50 transition-all">
+            Load More Signals
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="py-20 px-4 sm:px-6 lg:px-8 bg-dark-900/30" aria-labelledby="education-heading">
+      <div class="max-w-7xl mx-auto">
+        <header class="mb-12 animate-fade-up">
+          <h2 id="education-heading" class="text-3xl sm:text-4xl font-bold mb-3">Trading <span class="text-gold-400">Education</span></h2>
+          <p class="text-dark-400 max-w-2xl">Market structure, risk management, psychology, and strategy — written for traders who want to understand the <em class="text-gold-400">why</em>, not just the <em class="text-gold-400">what</em>.</p>
+        </header>
+        
+        <!-- Category Filter -->
+        <div class="flex flex-wrap gap-2 mb-8 animate-fade-up delay-1" role="tablist" aria-label="Education categories">
+          <button class="edu-filter px-4 py-2 rounded-xl bg-gold-500 text-dark-950 font-medium text-sm" data-cat="all" role="tab" aria-selected="true">All</button>
+          <button class="edu-filter px-4 py-2 rounded-xl bg-dark-800 text-dark-300 font-medium text-sm hover:bg-dark-700" data-cat="structure" role="tab" aria-selected="false">Market Structure</button>
+          <button class="edu-filter px-4 py-2 rounded-xl bg-dark-800 text-dark-300 font-medium text-sm hover:bg-dark-700" data-cat="risk" role="tab" aria-selected="false">Risk Management</button>
+          <button class="edu-filter px-4 py-2 rounded-xl bg-dark-800 text-dark-300 font-medium text-sm hover:bg-dark-700" data-cat="psychology" role="tab" aria-selected="false">Psychology</button>
+          <button class="edu-filter px-4 py-2 rounded-xl bg-dark-800 text-dark-300 font-medium text-sm hover:bg-dark-700" data-cat="strategy" role="tab" aria-selected="false">Strategy</button>
+          <button class="edu-filter px-4 py-2 rounded-xl bg-dark-800 text-dark-300 font-medium text-sm hover:bg-dark-700" data-cat="fundamentals" role="tab" aria-selected="false">Fundamentals</button>
+        </div>
+        
+        <!-- Articles Grid -->
+        <div id="educationGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
+          <!-- Articles injected by JS -->
+        </div>
+        
+        <div class="text-center mt-12 animate-fade-up delay-2">
+          <button id="loadMoreEdu" class="px-8 py-3 rounded-xl border border-dark-700 text-dark-300 font-medium hover:border-gold-500 hover:text-gold-400 hover:bg-dark-800/50 transition-all">
+            Load More Articles
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTAGRAM REELS SECTION -->
+    <section id="reels" class="py-20 px-4 sm:px-6 lg:px-8" aria-labelledby="reels-heading">
+      <div class="max-w-7xl mx-auto">
+        <header class="mb-12 animate-fade-up">
+          <h2 id="reels-heading" class="text-3xl sm:text-4xl font-bold mb-3 flex items-center gap-3">
+            <i class="ti ti-brand-instagram text-gold-400"></i>
+            Latest <span class="text-gold-400">Reels</span>
+          </h2>
+          <p class="text-dark-400 max-w-2xl">Quick visual breakdowns: entry models, risk setups, journal reviews, and market updates.</p>
+        </header>
+        
+        <!-- Instagram Embed Container -->
+        <div id="instagramFeed" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-up delay-1" role="list">
+          <!-- Reels injected by JS - replace INSTAGRAM_EMBED_CODES below -->
+        </div>
+        
+        <div class="text-center mt-12 animate-fade-up delay-2">
+          <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 text-white font-semibold hover:opacity-90 hover:shadow-[0_0_30px_rgba(236,72,153,0.4)] transition-all">
+            <i class="ti ti-brand-instagram ti-filled text-xl"></i>
+            Follow on Instagram
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-dark-900/30" aria-labelledby="contact-heading">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-12 items-start">
+          <!-- Info Side -->
+          <div class="animate-fade-up">
+            <h2 id="contact-heading" class="text-3xl sm:text-4xl font-bold mb-4">Get In <span class="text-gold-400">Touch</span></h2>
+            <p class="text-dark-400 mb-8 leading-relaxed">Questions about signals? Want to collaborate? Need clarification on an educational post? We read every message.</p>
+            
+            <div class="space-y-4">
+              <!-- Telegram -->
+              <a href="https://t.me/yourusername" target="_blank" rel="noopener noreferrer" class="no-print group flex items-center gap-4 p-4 rounded-xl bg-dark-800/50 border border-dark-700 hover:border-gold-500/50 hover:bg-dark-800 transition-all">
+                <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center group-hover:bg-blue-500/20 transition-colors">
+                  <i class="ti ti-brand-telegram ti-filled text-2xl text-blue-400"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-dark-100">Telegram Direct</h3>
+                  <p class="text-sm text-dark-500">@yourusername — fastest response</p>
+                </div>
+                <i class="ti ti-chevron-right text-dark-500 group-hover:text-gold-400 group-hover:translate-x-1 transition-all ml-auto"></i>
+              </a>
+              
+              <!-- WhatsApp -->
+              <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" class="no-print group flex items-center gap-4 p-4 rounded-xl bg-dark-800/50 border border-dark-700 hover:border-green-500/50 hover:bg-dark-800 transition-all">
+                <div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center group-hover:bg-green-500/20 transition-colors">
+                  <i class="ti ti-brand-whatsapp ti-filled text-2xl text-green-400"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-dark-100">WhatsApp Business</h3>
+                  <p class="text-sm text-dark-500">+1 (234) 567-890 — for partnerships</p>
+                </div>
+                <i class="ti ti-chevron-right text-dark-500 group-hover:text-gold-400 group-hover:translate-x-1 transition-all ml-auto"></i>
+              </a>
+              
+              <!-- Email -->
+              <a href="mailto:signals@goldpulse.example" class="group flex items-center gap-4 p-4 rounded-xl bg-dark-800/50 border border-dark-700 hover:border-gold-500/50 hover:bg-dark-800 transition-all">
+                <div class="w-12 h-12 rounded-xl bg-gold-500/10 flex items-center justify-center group-hover:bg-gold-500/20 transition-colors">
+                  <i class="ti ti-mail ti-filled text-2xl text-gold-400"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-dark-100">Email</h3>
+                  <p class="text-sm text-dark-500">signals@goldpulse.example</p>
+                </div>
+                <i class="ti ti-chevron-right text-dark-500 group-hover:text-gold-400 group-hover:translate-x-1 transition-all ml-auto"></i>
+              </a>
+            </div>
+            
+            <!-- Social Proof -->
+            <div class="mt-10 pt-8 border-t border-dark-800">
+              <p class="text-sm text-dark-500 mb-4">Trusted by traders worldwide</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 text-xs bg-dark-800 border border-dark-700 rounded-full text-dark-400">5,000+ Subscribers</span>
+                <span class="px-3 py-1 text-xs bg-dark-800 border border-dark-700 rounded-full text-dark-400">3 Years Live</span>
+                <span class="px-3 py-1 text-xs bg-dark-800 border border-dark-700 rounded-full text-dark-400">Verified Results</span>
+                <span class="px-3 py-1 text-xs bg-dark-800 border border-dark-700 rounded-full text-dark-400">Free Forever</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Contact Form -->
+          <div class="animate-fade-up delay-1">
+            <form id="contactForm" class="bg-dark-900/50 border border-dark-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm" action="https://formspree.io/f/your-form-id" method="POST">
+              <input type="hidden" name="_next" value="#contact">
+              <input type="hidden" name="_subject" value="New Contact from GoldPulse Website">
+              
+              <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                <div>
+                  <label for="name" class="block text-sm font-medium text-dark-300 mb-1.5">Name</label>
+                  <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-dark-700 text-dark-100 placeholder-dark-500 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500 transition-all" placeholder="John Trader">
+                </div>
+                <div>
+                  <label for="email" class="block text-sm font-medium text-dark-300 mb-1.5">Email</label>
+                  <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-dark-700 text-dark-100 placeholder-dark-500 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500 transition-all" placeholder="john@example.com">
+                </div>
+              </div>
+              
+              <div class="mb-4">
+                <label for="subject" class="block text-sm font-medium text-dark-300 mb-1.5">Subject</label>
+                <select id="subject" name="subject" required class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-dark-700 text-dark-100 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500 transition-all appearance-none bg-no-repeat bg-right pr-10" style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20fill%3D%22%2394a3b8%22%20d%3D%22M4.5%206.5l3.5%203.5%203.5-3.5z%22%2F%3E%3C%2Fsvg%3E'); background-position: right 12px center;">
+                  <option value="">Select a topic</option>
+                  <option value="signal-question">Signal Clarification</option>
+                  <option value="education">Education Feedback</option>
+                  <option value="partnership">Partnership / Collaboration</option>
+                  <option value="technical">Technical Issue</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              
+              <div class="mb-6">
+                <label for="message" class="block text-sm font-medium text-dark-300 mb-1.5">Message</label>
+                <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-xl bg-dark-950 border border-dark-700 text-dark-100 placeholder-dark-500 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500 transition-all resize-y min-h-[120px]" placeholder="Your message..."></textarea>
+              </div>
+              
+              <button type="submit" class="w-full py-3 px-6 rounded-xl bg-gold-500 text-dark-950 font-semibold hover:bg-gold-400 hover:shadow-[0_0_30px_rgba(245,158,11,0.4)] transition-all flex items-center justify-center gap-2">
+                <i class="ti ti-send"></i>
+                Send Message
+              </button>
+              
+              <p class="text-xs text-dark-500 text-center mt-4">We typically reply within 24 hours. For urgent signal questions, use Telegram.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-12 px-4 sm:px-6 lg:px-8 border-t border-dark-800" role="contentinfo">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div class="md:col-span-2">
+          <a href="#" class="flex items-center gap-2 text-gold-400 mb-4" aria-label="GoldPulse Home">
+            <i class="ti ti-chart-line ti-filled text-2xl"></i>
+            <span class="font-bold text-xl">GoldPulse</span>
+          </a>
+          <p class="text-dark-400 max-w-sm mb-6">Free XAUUSD signals, transparent education, and a community of traders building edge together. No upsells. No noise.</p>
+          <div class="flex gap-4">
+            <a href="https://t.me/yourchannel" target="_blank" rel="noopener noreferrer" class="no-print text-dark-400 hover:text-gold-400 transition-colors" aria-label="Telegram Channel"><i class="ti ti-brand-telegram ti-filled text-xl"></i></a>
+            <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener noreferrer" class="no-print text-dark-400 hover:text-gold-400 transition-colors" aria-label="Instagram"><i class="ti ti-brand-instagram ti-filled text-xl"></i></a>
+            <a href="https://twitter.com/yourhandle" target="_blank" rel="noopener noreferrer" class="no-print text-dark-400 hover:text-gold-400 transition-colors" aria-label="Twitter/X"><i class="ti ti-brand-x ti-filled text-xl"></i></a>
+            <a href="https://youtube.com/@yourhandle" target="_blank" rel="noopener noreferrer" class="no-print text-dark-400 hover:text-gold-400 transition-colors" aria-label="YouTube"><i class="ti ti-brand-youtube ti-filled text-xl"></i></a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold text-dark-100 mb-4">Quick Links</h4>
+          <nav aria-label="Footer navigation">
+            <ul class="space-y-2">
+              <li><a href="#signals" class="text-dark-400 hover:text-gold-400 transition-colors text-sm">Latest Signals</a></li>
+              <li><a href="#education" class="text-dark-400 hover:text-gold-400 transition-colors text-sm">Education Library</a></li>
+              <li><a href="#reels" class="text-dark-400 hover:text-gold-400 transition-colors text-sm">Instagram Reels</a></li>
+              <li><a href="#contact" class="text-dark-400 hover:text-gold-400 transition-colors text-sm">Contact Us</a></li>
+            </ul>
+          </nav>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold text-dark-100 mb-4">Resources</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-dark-400 hover:text-gold-400 transition-colors text-sm">Risk Disclaimer</a></li>
+            <li><a href="#" class="text-dark-400 hover:text-gold-400 transition-colors text-sm">Privacy Policy</a></li>
+            <li><a href="#" class="text-dark-400 hover:text-gold-400 transition-colors text-sm">Terms of Use</a></li>
+            <li><a href="#" class="text-dark-400 hover:text-gold-400 transition-colors text-sm">Performance Tracker</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="pt-8 border-t border-dark-800 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-dark-500">&copy; 2025 GoldPulse. Not financial advice. Trade responsibly.</p>
+        <div class="flex items-center gap-4 text-sm text-dark-500">
+          <span>Built with <i class="ti ti-heart text-red-500"></i> for traders</span>
+          <a href="https://t.me/yourchannel" target="_blank" rel="noopener noreferrer" class="no-print hover:text-gold-400 transition-colors">Join Free</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-xl bg-gold-500/20 border border-gold-500/30 text-gold-400 opacity-0 invisible hover:bg-gold-500/30 hover:scale-105 transition-all" aria-label="Back to top">
+    <i class="ti ti-chevron-up ti-filled text-xl"></i>
+  </button>
+
+  <!-- ============================================================
+       JAVASCRIPT — All functionality in one place
+       ============================================================ -->
+  <script>
+    // ============ CONFIG — REPLACE THESE ============
+    const CONFIG = {
+      telegramChannel: 'https://t.me/yourchannel',
+      telegramUser: 'https://t.me/yourusername',
+      whatsappNumber: '1234567890', // No +, no spaces
+      instagramHandle: 'yourhandle',
+      email: 'signals@goldpulse.example',
+      formspreeEndpoint: 'https://formspree.io/f/your-form-id',
+      // Instagram embed codes — get from: Instagram post → three dots → Embed
+      instagramEmbeds: [
+        // '<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/ABC123/"></blockquote><script async src="//www.instagram.com/embed.js"></script>',
+        // '<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DEF456/"></blockquote>',
+      ]
+    };
+
+    // ============ SAMPLE DATA — REPLACE WITH YOUR EXPORTED JSON ============
+    const signalsData = [
+      { id: 1, type: 'swing', direction: 'LONG', entry: '2340.50', sl: '2332.00', tp: ['2355', '2368', '2385'], rr: '1:3.2', date: '2025-12-07', status: 'active', rationale: 'Daily demand zone + 4H bullish CHoCH + FOMC dovish tilt' },
+      { id: 2, type: 'scalp', direction: 'SHORT', entry: '2358.20', sl: '2361.50', tp: ['2352', '2347', '2340'], rr: '1:2.1', date: '2025-12-06', status: 'tp3', rationale: 'Asian session liquidity sweep + 15m bearish OB retest' },
+      { id: 3, type: 'breakout', direction: 'LONG', entry: '2325.00', sl: '2318.00', tp: ['2340', '2352', '2365'], rr: '1:4.0', date: '2025-12-05', status: 'tp2', rationale: 'Weekly trendline break + retest + volume confirmation' },
+      { id: 4, type: 'reversal', direction: 'SHORT', entry: '2372.80', sl: '2378.00', tp: ['2362', '2350', '2335'], rr: '1:3.5', date: '2025-12-04', status: 'sl', rationale: 'Double top + bearish divergence on 4H RSI' },
+      { id: 5, type: 'swing', direction: 'LONG', entry: '2295.00', sl: '2285.00', tp: ['2315', '2330', '2350'], rr: '1:4.5', date: '2025-12-03', status: 'tp3', rationale: 'Major daily demand + bullish engulfing + NFP soft' },
+      { id: 6, type: 'scalp', direction: 'LONG', entry: '2310.50', sl: '2307.00', tp: ['2315', '2318', '2322'], rr: '1:1.8', date: '2025-12-02', status: 'tp1', rationale: 'London open trap + 5m structure shift' },
+    ];
+
+    const educationData = [
+      { id: 1, category: 'structure', title: 'Market Structure 101: CHoCH vs BOS', excerpt: 'Understanding the difference between Change of Character and Break of Structure — and why it matters for your entries.', readTime: '8 min', date: '2025-12-01', image: 'https://picsum.photos/seed/structure1/600/350' },
+      { id: 2, category: 'risk', title: 'Position Sizing: The 1% Rule That Saves Accounts', excerpt: 'Why fixed fractional sizing beats fixed lots, and how to calculate exact position size for any account / SL distance.', readTime: '6 min', date: '2025-11-28', image: 'https://picsum.photos/seed/risk1/600/350' },
+      { id: 3, category: 'psychology', title: 'Revenge Trading: The Silent Account Killer', excerpt: 'How to recognize the emotional spiral, set circuit breakers, and build a pre-trade checklist that keeps you disciplined.', readTime: '10 min', date: '2025-11-25', image: 'https://picsum.photos/seed/psych1/600/350' },
+      { id: 4, category: 'strategy', title: 'The London Open Trap: How to Trade (Not Get Trapped By) It', excerpt: 'Step-by-step breakdown of the 07:00–08:30 GMT liquidity hunt — with annotated charts and entry rules.', readTime: '12 min', date: '2025-11-22', image: 'https://picsum.photos/seed/strat1/600/350' },
+      { id: 5, category: 'fundamentals', title: 'Gold & Real Yields: The Inverse Relationship Explained', excerpt: 'Why XAUUSD moves opposite to TIPS yields, how to track the correlation, and what breaks it.', readTime: '9 min', date: '2025-11-20', image: 'https://picsum.photos/seed/fund1/600/350' },
+      { id: 6, category: 'structure', title: 'Order Blocks vs Fair Value Gaps: Which to Trade?', excerpt: 'Side-by-side comparison with win-rate data from 200+ documented setups.', readTime: '11 min', date: '2025-11-18', image: 'https://picsum.photos/seed/structure2/600/350' },
+    ];
+
+    // ============ STATE ============
+    let signalsShown = 6;
+    let eduShown = 6;
+    const SIGNALS_PER_LOAD = 3;
+    const EDU_PER_LOAD = 3;
+    let currentSignalFilter = 'all';
+    let currentEduFilter = 'all';
+
+    // ============ INIT ============
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderSignals();
+      renderEducation();
+      renderInstagram();
+      initFilters();
+      initLoadMore();
+      initMobileMenu();
+      initBackToTop();
+      initContactForm();
+      initCounters();
+      initScrollAnimations();
+      updateContactLinks();
+    });
+
+    // ============ THEME ============
+    function initTheme() {
+      const toggle = document.getElementById('themeToggle');
+      const icon = document.getElementById('themeIcon');
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = saved ? saved === 'dark' : prefersDark;
+      
+      document.documentElement.classList.toggle('dark', isDark);
+      icon.className = isDark ? 'ti ti-sun text-xl' : 'ti ti-moon text-xl';
+      
+      toggle.addEventListener('click', () => {
+        const newDark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', newDark);
+        localStorage.setItem('theme', newDark ? 'dark' : 'light');
+        icon.className = newDark ? 'ti ti-sun text-xl' : 'ti ti-moon text-xl';
+      });
+    }
+
+    // ============ SIGNALS ============
+    function renderSignals() {
+      const grid = document.getElementById('signalsGrid');
+      const filtered = signalsData.filter(s => currentSignalFilter === 'all' || s.type === currentSignalFilter);
+      const toShow = filtered.slice(0, signalsShown);
+      
+      grid.innerHTML = toShow.map((signal, i) => `
+        <article class="signal-card bg-dark-900/50 border border-dark-800 rounded-2xl p-6 backdrop-blur-sm animate-fade-up" style="animation-delay: ${i * 0.05}s" role="listitem">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 text-xs font-medium rounded-full ${getTypeBadge(signal.type)}">${signal.type}</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-full ${signal.direction === 'LONG' ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'}">${signal.direction}</span>
+            </div>
+            <span class="px-2 py-1 text-xs font-mono rounded ${getStatusBadge(signal.status)}">${signal.status.toUpperCase()}</span>
+          </div>
+          
+          <div class="grid grid-cols-3 gap-3 mb-4 text-sm">
+            <div class="bg-dark-950 rounded-xl p-3">
+              <div class="text-dark-500 text-xs">ENTRY</div>
+              <div class="font-mono font-semibold text-dark-100">${signal.entry}</div>
+            </div>
+            <div class="bg-dark-950 rounded-xl p-3">
+              <div class="text-dark-500 text-xs">SL</div>
+              <div class="font-mono font-semibold text-red-400">${signal.sl}</div>
+            </div>
+            <div class="bg-dark-950 rounded-xl p-3">
+              <div class="text-dark-500 text-xs">R:R</div>
+              <div class="font-mono font-semibold text-gold-400">${signal.rr}</div>
+            </div>
+          </div>
+          
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            ${signal.tp.map((tp, i) => `<span class="px-2.5 py-1 text-xs font-mono rounded bg-dark-950 border border-dark-700">TP${i+1}: ${tp}</span>`).join('')}
+          </div>
+          
+          <p class="text-sm text-dark-400 mb-4 line-clamp-2">${signal.rationale}</p>
+          
+          <div class="flex items-center justify-between pt-4 border-t border-dark-800">
+            <time class="text-xs text-dark-500 font-mono">${formatDate(signal.date)}</time>
+            <a href="${CONFIG.telegramChannel}" target="_blank" rel="noopener noreferrer" class="no-print text-xs font-medium text-gold-400 hover:text-gold-300 flex items-center gap-1">
+              View on Telegram <i class="ti ti-external-link text-[10px]"></i>
+            </a>
+          </div>
+        </article>
+      `).join('');
+      
+      // Hide load more if all shown
+      document.getElementById('loadMoreSignals').style.display = 
+        signalsShown >= filtered.length ? 'none' : 'inline-flex';
+    }
+
+    function getTypeBadge(type) {
+      const badges = {
+        scalp: 'bg-purple-500/20 text-purple-400',
+        swing: 'bg-blue-500/20 text-blue-400',
+        breakout: 'bg-orange-500/20 text-orange-400',
+        reversal: 'bg-pink-500/20 text-pink-400'
+      };
+      return badges[type] || 'bg-dark-700 text-dark-300';
+    }
+
+    function getStatusBadge(status) {
+      const badges = {
+        active: 'bg-blue-500/20 text-blue-400',
+        tp1: 'bg-green-500/20 text-green-400',
+        tp2: 'bg-green-500/20 text-green-400',
+        tp3: 'bg-green-500/20 text-green-400',
+        sl: 'bg-red-500/20 text-red-400',
+        be: 'bg-yellow-500/20 text-yellow-400'
+      };
+      return badges[status] || 'bg-dark-700 text-dark-300';
+    }
+
+    // ============ EDUCATION ============
+    function renderEducation() {
+      const grid = document.getElementById('educationGrid');
+      const filtered = educationData.filter(e => currentEduFilter === 'all' || e.category === currentEduFilter);
+      const toShow = filtered.slice(0, eduShown);
+      
+      grid.innerHTML = toShow.map((article, i) => `
+        <article class="bg-dark-900/50 border border-dark-800 rounded-2xl overflow-hidden backdrop-blur-sm animate-fade-up" style="animation-delay: ${i * 0.05}s" role="listitem">
+          <div class="relative h-40 bg-dark-800 overflow-hidden">
+            <img src="${article.image}" alt="" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+            <span class="absolute top-3 left-3 px-2 py-1 text-xs font-medium rounded bg-gold-500/20 text-gold-400 backdrop-blur-sm">${formatCategory(article.category)}</span>
+          </div>
+          <div class="p-5">
+            <time class="text-xs text-dark-500 font-mono">${formatDate(article.date)}</time>
+            <h3 class="mt-2 text-lg font-bold text-dark-100 mb-2 line-clamp-2">${article.title}</h3>
+            <p class="text-sm text-dark-400 mb-4 line-clamp-3">${article.excerpt}</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-dark-500 flex items-center gap-1"><i class="ti ti-clock ti-filled text-[10px]"></i> ${article.readTime}</span>
+              <a href="${CONFIG.telegramChannel}" target="_blank" rel="noopener noreferrer" class="no-print text-sm font-medium text-gold-400 hover:text-gold-300 flex items-center gap-1">
+                Read More <i class="ti ti-arrow-right text-[12px]"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      
+      document.getElementById('loadMoreEdu').style.display = 
+        eduShown >= filtered.length ? 'none' : 'inline-flex';
+    }
+
+    function formatCategory(cat) {
+      return cat.charAt(0).toUpperCase() + cat.slice(1).replace('-', ' ');
+    }
+
+    // ============ INSTAGRAM ============
+    function renderInstagram() {
+      const container = document.getElementById('instagramFeed');
+      
+      if (CONFIG.instagramEmbeds.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-dark-900/50 border border-dark-800 rounded-2xl">
+            <i class="ti ti-brand-instagram text-4xl text-dark-600 mb-4"></i>
+            <h3 class="text-lg font-semibold text-dark-300 mb-2">Add Your Reels</h3>
+            <p class="text-dark-500 mb-4 max-w-md mx-auto">Replace <code class="bg-dark-950 px-1.5 py-0.5 rounded text-xs font-mono">CONFIG.instagramEmbeds</code> in the script with embed codes from Instagram.</p>
+            <a href="https://developers.facebook.com/docs/instagram/oembed" target="_blank" rel="noopener" class="text-gold-400 hover:text-gold-300 text-sm font-medium">How to get embed codes →</a>
+          </div>
+        `;
+        return;
+      }
+      
+      container.innerHTML = CONFIG.instagramEmbeds.map((embed, i) => `
+        <div class="animate-fade-up" style="animation-delay: ${i * 0.1}s" role="listitem">
+          <div class="aspect-video bg-dark-900 rounded-xl overflow-hidden">
+            ${embed}
+          </div>
+        </div>
+      `).join('');
+      
+      // Load Instagram embed script once
+      if (!window.instagramLoaded) {
+        const script = document.createElement('script');
+        script.src = 'https://www.instagram.com/embed.js';
+        script.async = true;
+        document.body.appendChild(script);
+        window.instagramLoaded = true;
+      }
+    }
+
+    // ============ FILTERS ============
+    function initFilters() {
+      // Signal filters
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('bg-gold-500', 'text-dark-950');
+            b.classList.add('bg-dark-800', 'text-dark-300');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.remove('bg-dark-800', 'text-dark-300');
+          btn.classList.add('bg-gold-500', 'text-dark-950');
+          btn.setAttribute('aria-selected', 'true');
+          currentSignalFilter = btn.dataset.filter;
+          signalsShown = 6;
+          renderSignals();
+        });
+      });
+      
+      // Education filters
+      document.querySelectorAll('.edu-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.edu-filter').forEach(b => {
+            b.classList.remove('bg-gold-500', 'text-dark-950');
+            b.classList.add('bg-dark-800', 'text-dark-300');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.remove('bg-dark-800', 'text-dark-300');
+          btn.classList.add('bg-gold-500', 'text-dark-950');
+          btn.setAttribute('aria-selected', 'true');
+          currentEduFilter = btn.dataset.cat;
+          eduShown = 6;
+          renderEducation();
+        });
+      });
+    }
+
+    // ============ LOAD MORE ============
+    function initLoadMore() {
+      document.getElementById('loadMoreSignals').addEventListener('click', () => {
+        signalsShown += SIGNALS_PER_LOAD;
+        renderSignals();
+      });
+      
+      document.getElementById('loadMoreEdu').addEventListener('click', () => {
+        eduShown += EDU_PER_LOAD;
+        renderEducation();
+      });
+    }
+
+    // ============ MOBILE MENU ============
+    function initMobileMenu() {
+      const btn = document.getElementById('mobileMenuBtn');
+      const menu = document.getElementById('mobileMenu');
+      
+      btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', !open);
+        btn.innerHTML = open ? '<i class="ti ti-menu-2 ti-filled text-xl"></i>' : '<i class="ti ti-x ti-filled text-xl"></i>';
+      });
+      
+      // Close on link click
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.innerHTML = '<i class="ti ti-menu-2 ti-filled text-xl"></i>';
+      }));
+    }
+
+    // ============ BACK TO TOP ============
+    function initBackToTop() {
+      const btn = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          btn.classList.remove('opacity-0', 'invisible');
+          btn.classList.add('opacity-100', 'visible');
+        } else {
+          btn.classList.add('opacity-0', 'invisible');
+          btn.classList.remove('opacity-100', 'visible');
+        }
+      });
+      btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    }
+
+    // ============ CONTACT FORM ============
+    function initContactForm() {
+      const form = document.getElementById('contactForm');
+      form.action = CONFIG.formspreeEndpoint;
+      
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        const original = btn.innerHTML;
+        btn.innerHTML = '<i class="ti ti-loader-2 ti-spin"></i> Sending...';
+        btn.disabled = true;
+        
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (res.ok) {
+            btn.innerHTML = '<i class="ti ti-check"></i> Sent!';
+            btn.classList.remove('bg-gold-500', 'hover:bg-gold-400');
+            btn.classList.add('bg-green-500');
+            form.reset();
+            setTimeout(() => { btn.innerHTML = original; btn.classList.remove('bg-green-500'); btn.classList.add('bg-gold-500'); btn.disabled = false; }, 3000);
+          } else throw new Error('Failed');
+        } catch {
+          btn.innerHTML = '<i class="ti ti-alert-circle"></i> Failed — try again';
+          btn.classList.remove('bg-gold-500');
+          btn.classList.add('bg-red-500');
+          setTimeout(() => { btn.innerHTML = original; btn.classList.remove('bg-red-500'); btn.classList.add('bg-gold-500'); btn.disabled = false; }, 3000);
+        }
+      });
+    }
+
+    // ============ COUNTERS ============
+    function initCounters() {
+      const counters = document.querySelectorAll('[data-count]');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = parseFloat(el.dataset.count);
+            const isDecimal = target % 1 !== 0;
+            let current = 0;
+            const duration = 1500;
+            const steps = 60;
+            const increment = target / steps;
+            const timer = setInterval(() => {
+              current += increment;
+              if (current >= target) {
+                current = target;
+                clearInterval(timer);
+              }
+              el.textContent = isDecimal ? current.toFixed(1) : Math.floor(current).toLocaleString();
+            }, duration / steps);
+            observer.unobserve(el);
+          }
+        });
+      }, { threshold: 0.5 });
+      
+      counters.forEach(c => observer.observe(c));
+    }
+
+    // ============ SCROLL ANIMATIONS ============
+    function initScrollAnimations() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+      
+      document.querySelectorAll('.animate-fade-up').forEach(el => observer.observe(el));
+    }
+
+    // ============ UPDATE CONTACT LINKS ============
+    function updateContactLinks() {
+      // Telegram channel links
+      document.querySelectorAll('a[href="https://t.me/yourchannel"]').forEach(a => a.href = CONFIG.telegramChannel);
+      document.querySelectorAll('a[href="https://t.me/yourusername"]').forEach(a => a.href = CONFIG.telegramUser);
+      // WhatsApp
+      document.querySelectorAll('a[href="https://wa.me/1234567890"]').forEach(a => a.href = `https://wa.me/${CONFIG.whatsappNumber}`);
+      // Instagram
+      document.querySelectorAll('a[href="https://instagram.com/yourhandle"]').forEach(a => a.href = `https://instagram.com/${CONFIG.instagramHandle}`);
+      // Email
+      document.querySelectorAll('a[href="mailto:signals@goldpulse.example"]').forEach(a => a.href = `mailto:${CONFIG.email}`);
+    }
+
+    // ============ UTILITIES ============
+    function formatDate(str) {
+      return new Date(str).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+  </script>
+</body>
+</html>
